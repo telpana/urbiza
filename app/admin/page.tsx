@@ -195,7 +195,7 @@ export default function Admin() {
     setCobrosLoading(true)
     const r = await fetch('/api/admin/usuarios?q=', { headers: authHeader() })
     const all = await r.json()
-    setCobros((all as any[]).filter((u: any) => u.plan === 'profesional'))
+    setCobros((all as any[]).filter((u: any) => ['profesional', 'fundador', 'plata', 'oro', 'platino'].includes(u.plan)))
     setCobrosLoading(false)
   }, [authHeader])
 
@@ -738,7 +738,7 @@ export default function Admin() {
 
           {/* SUSCRIPCIONES */}
           {seccion === 'cobros' && (
-            <Seccion titulo="Suscripciones" desc="Usuarios con plan profesional activo">
+            <Seccion titulo="Suscripciones" desc="Usuarios con plan de pago activo">
               <div style={{ marginBottom: 24 }}>
                 <Card style={{ padding: 20, borderTop: `3px solid ${C.verde}`, display: 'inline-block', minWidth: 200 }}>
                   <div style={{ fontSize: 12, color: '#888', fontWeight: 500, marginBottom: 8 }}>Suscripciones activas</div>
