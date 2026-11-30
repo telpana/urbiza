@@ -133,7 +133,7 @@ function MapaCompletoPropiedades({ onCerrar }: { onCerrar: () => void }) {
     const load = () => {
       const L = (window as any).L
       if (!L || !mapRef.current) return
-      const map = L.map(mapRef.current, { center: [18.7357, -70.1627], zoom: 6.8, zoomControl: true, attributionControl: false })
+      const map = L.map(mapRef.current, { center: [18.7357, -70.1627], zoom: 8, zoomControl: true, attributionControl: false })
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map)
       mapInstanceRef.current = { map, L }
       setMapaListo(true)
