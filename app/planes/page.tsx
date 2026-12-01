@@ -468,9 +468,9 @@ export default function Planes() {
               <div style={{ display: 'flex', gap: 8, width: '100%' }}>
                 <input value={codigoPromo} onChange={e => { setCodigoPromo(e.target.value.toUpperCase()); setPromoError('') }}
                   onKeyDown={async e => { if (e.key === 'Enter') { e.preventDefault(); await aplicarCodigo() } }}
-                  placeholder="CÓDIGO PROMOCIONAL" maxLength={32}
-                  style={{ flex: 1, border: '1.5px solid #83D4DB', borderRadius: 8, padding: '10px 14px', fontSize: 13, fontWeight: 600, letterSpacing: 1, color: '#006D77', outline: 'none', background: '#f0fafb' }} />
-                <button onClick={aplicarCodigo} disabled={promoLoading || !codigoPromo.trim()} style={{ all: 'unset', background: BRAND, color: '#fff', padding: '10px 18px', borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: (!codigoPromo.trim() || promoLoading) ? 'default' : 'pointer', opacity: (!codigoPromo.trim() || promoLoading) ? 0.5 : 1, whiteSpace: 'nowrap' }}>
+                  placeholder="CÓDIGO" maxLength={32}
+                  style={{ flex: 1, minWidth: 0, border: '1.5px solid #83D4DB', borderRadius: 8, padding: '9px 10px', fontSize: 12, fontWeight: 600, letterSpacing: 1, color: '#006D77', outline: 'none', background: '#f0fafb' }} />
+                <button onClick={aplicarCodigo} disabled={promoLoading || !codigoPromo.trim()} style={{ all: 'unset', background: BRAND, color: '#fff', padding: '9px 14px', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: (!codigoPromo.trim() || promoLoading) ? 'default' : 'pointer', opacity: (!codigoPromo.trim() || promoLoading) ? 0.5 : 1, whiteSpace: 'nowrap', flexShrink: 0 }}>
                   {promoLoading ? '...' : 'Aplicar'}
                 </button>
               </div>
