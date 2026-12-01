@@ -216,21 +216,13 @@ export default function Planes() {
     <div style={{ minHeight: '100vh', background: '#f8fafb', fontFamily: 'Arial, Helvetica, sans-serif', opacity: iniciado ? 1 : 0, transition: 'opacity 0.15s' }}>
       <style>{`
         @keyframes shimmer {
-          0% { background-position: -200% center; }
-          100% { background-position: 200% center; }
+          0%   { background-position: 200% center; }
+          100% { background-position: -200% center; }
         }
         .promo-btn {
-          background: linear-gradient(135deg, #004E57, #006D77) !important;
-          position: relative;
-          overflow: hidden;
-        }
-        .promo-btn::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
-          background-size: 200% 100%;
-          animation: shimmer 2.4s infinite;
+          background: linear-gradient(105deg, #004E57 0%, #006D77 35%, rgba(255,255,255,0.22) 50%, #006D77 65%, #004E57 100%) !important;
+          background-size: 250% 100% !important;
+          animation: shimmer 2.2s linear infinite !important;
         }
         @media (max-width: 768px) {
           .planes-features { flex-direction: column !important; }
