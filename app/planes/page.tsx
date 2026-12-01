@@ -477,7 +477,7 @@ export default function Planes() {
               {promoError && <div style={{ fontSize: 12, color: '#dc2626' }}>{promoError}</div>}
             </div>
           ) : (
-            <button onClick={() => setPromoExpanded(true)} style={{ border: 'none', outline: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, color: '#fff', borderRadius: 8, padding: '10px 22px', letterSpacing: 0.2, boxShadow: `0 4px 14px ${BRAND}55`, display: 'flex', alignItems: 'center', gap: 8, background: 'linear-gradient(105deg, #004E57 0%, #006D77 40%, rgba(255,255,255,0.1) 50%, #006D77 60%, #004E57 100%)', backgroundSize: '250% 100%', animation: 'shimmer 4s linear infinite' }}>
+            <button onClick={() => setPromoExpanded(true)} style={{ border: 'none', outline: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, color: '#fff', borderRadius: 8, padding: '10px 22px', letterSpacing: 0.2, boxShadow: `0 4px 14px ${BRAND}55`, display: 'flex', alignItems: 'center', gap: 8, background: 'linear-gradient(105deg, #004E57 0%, #006D77 42%, rgba(255,255,255,0.05) 50%, #006D77 58%, #004E57 100%)', backgroundSize: '300% 100%', animation: 'shimmer 8s linear infinite' }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               ¿Tienes un código promocional?
             </button>
