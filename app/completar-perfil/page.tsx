@@ -65,20 +65,16 @@ export default function CompletarPerfil() {
   const optStyle: React.CSSProperties = { fontSize: 11, fontWeight: 400, color: '#bbb', textTransform: 'none', letterSpacing: 0 }
 
   return (
-    <main style={{ fontFamily: 'Arial, Helvetica, sans-serif', background: '#f4f5f6', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <main style={{ fontFamily: 'Arial, Helvetica, sans-serif', background: `linear-gradient(135deg, ${BRAND_DARK}, ${BRAND})`, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <style>{`
         @keyframes spin { to { transform: rotate(360deg) } }
         .pf-input:focus { border-color: ${BRAND} !important; background: #fff !important; }
       `}</style>
 
       {/* Header */}
-      <div style={{ background: `linear-gradient(135deg, ${BRAND_DARK}, ${BRAND})`, padding: '20px 28px 48px' }}>
+      <div style={{ padding: '20px 28px 48px' }}>
         <a href="/" style={{ fontSize: 22, fontWeight: 700, color: '#fff', letterSpacing: -1.5, textDecoration: 'none' }}>habitade.</a>
         <div style={{ marginTop: 24, textAlign: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.15)', borderRadius: 100, padding: '5px 14px', fontSize: 12, color: 'rgba(255,255,255,0.9)', fontWeight: 600, marginBottom: 12 }}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Cuenta creada
-          </div>
           <div style={{ fontSize: 24, fontWeight: 800, color: '#fff', marginBottom: 6 }}>Un último paso</div>
           <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.75)' }}>Completa tu perfil para empezar a publicar</div>
         </div>
