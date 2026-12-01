@@ -215,6 +215,23 @@ export default function Planes() {
   return (
     <div style={{ minHeight: '100vh', background: '#f8fafb', fontFamily: 'Arial, Helvetica, sans-serif', opacity: iniciado ? 1 : 0, transition: 'opacity 0.15s' }}>
       <style>{`
+        @keyframes shimmer {
+          0% { background-position: -200% center; }
+          100% { background-position: 200% center; }
+        }
+        .promo-btn {
+          background: linear-gradient(135deg, #004E57, #006D77) !important;
+          position: relative;
+          overflow: hidden;
+        }
+        .promo-btn::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
+          background-size: 200% 100%;
+          animation: shimmer 2.4s infinite;
+        }
         @media (max-width: 768px) {
           .planes-features { flex-direction: column !important; }
           .planes-cards { grid-template-columns: 1fr !important; }
@@ -468,7 +485,7 @@ export default function Planes() {
               {promoError && <div style={{ fontSize: 12, color: '#dc2626' }}>{promoError}</div>}
             </div>
           ) : (
-            <button onClick={() => setPromoExpanded(true)} style={{ all: 'unset', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer', background: `linear-gradient(135deg, ${BRAND_DARK}, ${BRAND})`, borderRadius: 8, padding: '10px 22px', letterSpacing: 0.2, boxShadow: `0 4px 14px ${BRAND}55`, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button className="promo-btn" onClick={() => setPromoExpanded(true)} style={{ all: 'unset', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer', borderRadius: 8, padding: '10px 22px', letterSpacing: 0.2, boxShadow: `0 4px 14px ${BRAND}55`, display: 'flex', alignItems: 'center', gap: 8 }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               ¿Tienes un código promocional?
             </button>
