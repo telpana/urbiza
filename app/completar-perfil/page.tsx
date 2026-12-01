@@ -108,8 +108,7 @@ export default function CompletarPerfil() {
             </Field>
 
             <Field label={T.telefono}>
-              <input className="pf-input" value={telefono} onChange={e => { let v = e.target.value.replace(/[^\d\s\-+()\+]/g, '').replace(/(?!^)\+/g, ''); if (!v.startsWith('+')) v = '+' + v.replace(/^\+*/, ''); setTelefono(v.slice(0, 17)) }} placeholder="+1 809 000 0000" type="tel" style={inputStyle}
-                onFocus={e => { if (!e.target.value) setTelefono('+') }} onBlur={e => { if (e.target.value === '+') setTelefono('') }} />
+              <input className="pf-input" value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+1 809 000 0000" type="tel" style={inputStyle} />
             </Field>
 
             <Field label={T.cedula} optional>
