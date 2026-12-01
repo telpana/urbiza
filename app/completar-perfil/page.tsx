@@ -98,7 +98,7 @@ export default function CompletarPerfil() {
 
             <div style={{ marginBottom: 16 }}>
               <label style={labelStyle}>{T.telefono}</label>
-              <input className="pf-input" value={telefono} onChange={e => setTelefono('+' + e.target.value.replace(/[^\d]/g, '').slice(0, 14))} placeholder="+1 809 000 0000" type="tel" inputMode="numeric" maxLength={15} style={inputStyle} />
+              <input className="pf-input" value={telefono} onChange={e => setTelefono('+' + e.target.value.replace(/[^\d]/g, '').slice(0, 19))} placeholder="+1 809 000 0000" type="tel" inputMode="numeric" maxLength={20} style={inputStyle} />
             </div>
 
             <div style={{ marginBottom: 16 }}>
