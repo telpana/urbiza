@@ -107,7 +107,7 @@ export default function CompletarPerfil() {
 
             <div style={{ marginBottom: 16 }}>
               <label style={labelStyle}>{T.cedula} <span style={optStyle}>opcional</span></label>
-              <input className="pf-input" value={cedula} onChange={e => setCedula(e.target.value)} placeholder="000-0000000-0" style={inputStyle} />
+              <input className="pf-input" value={cedula} onChange={e => setCedula(e.target.value)} placeholder="000-0000000-0" maxLength={25} style={inputStyle} />
             </div>
 
             <div style={{ marginBottom: 8 }}>
