@@ -112,7 +112,7 @@ export default function CompletarPerfil() {
 
             <div style={{ marginBottom: 8 }}>
               <label style={labelStyle}>{T.aei} <span style={optStyle}>opcional</span></label>
-              <input className="pf-input" value={aei} onChange={e => setAei(e.target.value)} placeholder="AEI-000000" style={inputStyle} />
+              <input className="pf-input" value={aei} onChange={e => setAei(e.target.value)} placeholder="AEI-000000" maxLength={25} style={inputStyle} />
               <div style={{ fontSize: 11, color: '#aaa', marginTop: 5 }}>Número de Agente o Empresa Inmobiliaria registrado</div>
             </div>
 
