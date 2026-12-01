@@ -97,7 +97,7 @@ export default function CompletarPerfil() {
 
             <div style={{ marginBottom: 16 }}>
               <label style={labelStyle}>{T.nombre}</label>
-              <input className="pf-input" value={nombre} onChange={e => setNombre(e.target.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]/g, '').slice(0, 60))} placeholder={T.nombrePlaceholder} maxLength={60} style={inputStyle} />
+              <input className="pf-input" value={nombre} onChange={e => setNombre(e.target.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]/g, '').slice(0, 20))} placeholder={T.nombrePlaceholder} maxLength={20} style={inputStyle} />
             </div>
 
             <div style={{ marginBottom: 16 }}>
