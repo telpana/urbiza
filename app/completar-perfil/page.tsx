@@ -10,7 +10,7 @@ export default function CompletarPerfil() {
   const [loading, setLoading] = useState(true)
   const [tipo] = useState('particular')
   const [nombre, setNombre] = useState('')
-  const [telefono, setTelefono] = useState('')
+  const [telefono, setTelefono] = useState('+')
   const [cedula, setCedula] = useState('')
   const [aei, setAei] = useState('')
   const [guardando, setGuardando] = useState(false)
@@ -60,17 +60,9 @@ export default function CompletarPerfil() {
     </div>
   )
 
-  const Field = ({ label, optional, children }: { label: string; optional?: boolean; children: React.ReactNode }) => (
-    <div style={{ marginBottom: 16 }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: '#555', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 7 }}>
-        {label}
-        {optional && <span style={{ fontSize: 11, fontWeight: 400, color: '#bbb', textTransform: 'none', letterSpacing: 0 }}>opcional</span>}
-      </label>
-      {children}
-    </div>
-  )
-
-  const inputStyle: React.CSSProperties = { width: '100%', border: '1.5px solid #e8e8e8', borderRadius: 8, padding: '12px 14px', fontSize: 14, outline: 'none', color: '#222', boxSizing: 'border-box', background: '#fafafa', transition: 'border-color 0.15s, background 0.15s' }
+  const inputStyle: React.CSSProperties = { width: '100%', border: '1.5px solid #e8e8e8', borderRadius: 8, padding: '12px 14px', fontSize: 14, outline: 'none', color: '#222', boxSizing: 'border-box', background: '#fafafa' }
+  const labelStyle: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: '#555', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 7 }
+  const optStyle: React.CSSProperties = { fontSize: 11, fontWeight: 400, color: '#bbb', textTransform: 'none', letterSpacing: 0 }
 
   return (
     <main style={{ fontFamily: 'Arial, Helvetica, sans-serif', background: '#f4f5f6', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -103,22 +95,26 @@ export default function CompletarPerfil() {
               </div>
             )}
 
-            <Field label={T.nombre}>
+            <div style={{ marginBottom: 16 }}>
+              <label style={labelStyle}>{T.nombre}</label>
               <input className="pf-input" value={nombre} onChange={e => setNombre(e.target.value)} placeholder={T.nombrePlaceholder} style={inputStyle} />
-            </Field>
+            </div>
 
-            <Field label={T.telefono}>
+            <div style={{ marginBottom: 16 }}>
+              <label style={labelStyle}>{T.telefono}</label>
               <input className="pf-input" value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+1 809 000 0000" type="tel" style={inputStyle} />
-            </Field>
+            </div>
 
-            <Field label={T.cedula} optional>
+            <div style={{ marginBottom: 16 }}>
+              <label style={labelStyle}>{T.cedula} <span style={optStyle}>opcional</span></label>
               <input className="pf-input" value={cedula} onChange={e => setCedula(e.target.value)} placeholder="000-0000000-0" style={inputStyle} />
-            </Field>
+            </div>
 
-            <Field label={T.aei} optional>
-              <input className="pf-input" value={aei} onChange={e => setAei(e.target.value)} placeholder="AEI-000000" style={{ ...inputStyle, marginBottom: 0 }} />
+            <div style={{ marginBottom: 8 }}>
+              <label style={labelStyle}>{T.aei} <span style={optStyle}>opcional</span></label>
+              <input className="pf-input" value={aei} onChange={e => setAei(e.target.value)} placeholder="AEI-000000" style={inputStyle} />
               <div style={{ fontSize: 11, color: '#aaa', marginTop: 5 }}>Número de Agente o Empresa Inmobiliaria registrado</div>
-            </Field>
+            </div>
 
             <div style={{ marginTop: 24 }}>
               <button onClick={guardar} disabled={guardando} style={{ all: 'unset', width: '100%', background: guardando ? '#aaa' : `linear-gradient(135deg, ${BRAND_DARK}, ${BRAND})`, color: '#fff', padding: '14px', borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: guardando ? 'default' : 'pointer', textAlign: 'center', display: 'block', boxSizing: 'border-box', boxShadow: guardando ? 'none' : `0 4px 16px ${BRAND}44` }}>
