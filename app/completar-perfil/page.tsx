@@ -121,11 +121,20 @@ export default function CompletarPerfil() {
                 onFocus={e => { if (!e.target.value) setTelefono('+'); e.target.style.borderColor = '#006D77' }} onBlur={e => { if (e.target.value === '+') setTelefono(''); e.target.style.borderColor = '#e0e0e0' }} />
             </div>
 
-            <div style={{ marginBottom: 24 }}>
+            <div style={{ marginBottom: 16 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#333', marginBottom: 6 }}>
                 {T.cedula} <span style={{ fontWeight: 400, color: '#aaa' }}>{T.opcional}</span>
               </label>
               <input value={cedula} onChange={e => setCedula(e.target.value)} placeholder="000-0000000-0"
+                style={{ width: '100%', border: '1.5px solid #e0e0e0', borderRadius: 6, padding: '11px 14px', fontSize: 14, outline: 'none', color: '#222', boxSizing: 'border-box' }}
+                onFocus={e => e.target.style.borderColor = '#006D77'} onBlur={e => e.target.style.borderColor = '#e0e0e0'} />
+            </div>
+
+            <div style={{ marginBottom: 24 }}>
+              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#333', marginBottom: 6 }}>
+                {T.aei} <span style={{ fontWeight: 400, color: '#aaa' }}>{T.opcional}</span>
+              </label>
+              <input value={aei} onChange={e => setAei(e.target.value)} placeholder="AEI-000000"
                 style={{ width: '100%', border: '1.5px solid #e0e0e0', borderRadius: 6, padding: '11px 14px', fontSize: 14, outline: 'none', color: '#222', boxSizing: 'border-box' }}
                 onFocus={e => e.target.style.borderColor = '#006D77'} onBlur={e => e.target.style.borderColor = '#e0e0e0'} />
             </div>
