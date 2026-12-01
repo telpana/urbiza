@@ -5,7 +5,7 @@ import { useIdioma } from '../../IdiomaContext'
 
 export default function CompletarPerfil() {
   const [loading, setLoading] = useState(true)
-  const [tipo, setTipo] = useState('')
+  const [tipo] = useState('particular')
   const [nombre, setNombre] = useState('')
   const [telefono, setTelefono] = useState('')
   const [cedula, setCedula] = useState('')
@@ -54,7 +54,6 @@ export default function CompletarPerfil() {
   }, [])
 
   const guardar = async () => {
-    if (!tipo) { setError(T.err_tipo); return }
     if (!nombre.trim()) { setError(T.err_nombre); return }
     if (!telefono.trim()) { setError(T.err_telefono); return }
     if (telefono.replace(/\D/g, '').length < 5) { setError(T.err_telefono_corto); return }
@@ -108,21 +107,6 @@ export default function CompletarPerfil() {
               </div>
             )}
 
-            <div style={{ marginBottom: 20 }}>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#333', marginBottom: 10 }}>{T.tipoCuenta}</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                {[
-                  { id: 'particular', label: T.particular, desc: T.particularDesc },
-                  { id: 'profesional', label: T.profesional, desc: T.profesionalDesc },
-                ].map(t => (
-                  <button key={t.id} onClick={() => setTipo(t.id)} style={{ all: 'unset', border: `2px solid ${tipo === t.id ? '#006D77' : '#e0e0e0'}`, borderRadius: 8, padding: '14px 12px', cursor: 'pointer', background: tipo === t.id ? '#f0fafb' : '#fff', textAlign: 'left' }}>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: tipo === t.id ? '#006D77' : '#333', marginBottom: 2 }}>{t.label}</div>
-                    <div style={{ fontSize: 11, color: '#888' }}>{t.desc}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
             <div style={{ marginBottom: 16 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#333', marginBottom: 6 }}>{T.nombre}</label>
               <input value={nombre} onChange={e => setNombre(e.target.value)} placeholder={T.nombrePlaceholder}
@@ -137,7 +121,7 @@ export default function CompletarPerfil() {
                 onFocus={e => { if (!e.target.value) setTelefono('+'); e.target.style.borderColor = '#006D77' }} onBlur={e => { if (e.target.value === '+') setTelefono(''); e.target.style.borderColor = '#e0e0e0' }} />
             </div>
 
-            <div style={{ marginBottom: tipo === 'profesional' ? 16 : 24 }}>
+            <div style={{ marginBottom: 24 }}>
               <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#333', marginBottom: 6 }}>
                 {T.cedula} <span style={{ fontWeight: 400, color: '#aaa' }}>{T.opcional}</span>
               </label>
@@ -146,16 +130,6 @@ export default function CompletarPerfil() {
                 onFocus={e => e.target.style.borderColor = '#006D77'} onBlur={e => e.target.style.borderColor = '#e0e0e0'} />
             </div>
 
-            {tipo === 'profesional' && (
-              <div style={{ marginBottom: 24 }}>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#333', marginBottom: 6 }}>
-                  {T.aei} <span style={{ fontWeight: 400, color: '#aaa' }}>{T.opcional}</span>
-                </label>
-                <input value={aei} onChange={e => setAei(e.target.value)} placeholder="AEI-000000"
-                  style={{ width: '100%', border: '1.5px solid #e0e0e0', borderRadius: 6, padding: '11px 14px', fontSize: 14, outline: 'none', color: '#222', boxSizing: 'border-box' }}
-                  onFocus={e => e.target.style.borderColor = '#006D77'} onBlur={e => e.target.style.borderColor = '#e0e0e0'} />
-              </div>
-            )}
 
             <button onClick={guardar} disabled={guardando} style={{ all: 'unset', width: '100%', background: guardando ? '#aaa' : '#006D77', color: '#fff', padding: '13px', borderRadius: 6, fontSize: 15, fontWeight: 600, cursor: guardando ? 'default' : 'pointer', textAlign: 'center', display: 'block', boxSizing: 'border-box' }}>
               {guardando ? T.guardando : T.entrar}
